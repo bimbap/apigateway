@@ -48,11 +48,12 @@ Used to shape the incoming HTTP request into the JSON `event` expected by Lambda
   ```
 
 ### 2. Integration Response — Mapping Templates (`200` — `application/json`)
-Used to unwrap Lambda's `body` string into clean JSON for the browser/DataTables (apply to **all methods**, especially `GET /books`):
+Used to unwrap Lambda's `body` string into clean JSON for **all 5 methods** (`GET /books`, `POST /books`, `GET /books/{id}`, `PUT /books/{id}`, `DELETE /books/{id}`):
 
-```vtl
-$input.path('$.body')
-```
+- **`GET /books` (Required for DataTables)**, **`POST /books`**, **`GET /books/{id}`**, **`PUT /books/{id}`**, **`DELETE /books/{id}`**
+  ```vtl
+  $input.path('$.body')
+  ```
 
 </details>
 
