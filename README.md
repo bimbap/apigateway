@@ -19,9 +19,13 @@ Full-stack books management portal backed by Amazon API Gateway, AWS Lambda, Dyn
 <details>
 <summary>API Gateway Mapping Templates (Non-Proxy Reference)</summary>
 
+### Integration Request (`application/json`)
+
 - **`POST /books`**
-  ```vtl
-  $input.json('$')
+  ```json
+  {
+    "body": $input.json('$')
+  }
   ```
 - **`PUT /books/{id}` & `GET /books/{id}`**
   ```json
@@ -39,6 +43,13 @@ Full-stack books management portal backed by Amazon API Gateway, AWS Lambda, Dyn
       "id": "$input.params('id')"
     }
   }
+  ```
+
+### Integration Response (`200` — `application/json`)
+
+- **All Methods**
+  ```vtl
+  $input.path('$.body')
   ```
 
 </details>
