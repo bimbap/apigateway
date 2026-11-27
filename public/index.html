@@ -106,8 +106,9 @@
                 "ajax": {
                     "url": API_URL,
                     "dataSrc": "",
-                    "error": function(xhr) {
-                        console.error('Error loading data:', xhr.responseText);
+                    "error": function(xhr, textStatus) {
+                        if (textStatus === 'abort' || (xhr && xhr.statusText === 'abort')) return;
+                        console.error('Error loading data:', xhr.status, xhr.responseText);
                         showAlert('danger', 'Failed to load data from API Gateway (check endpoint or CORS).');
                     }
                 },
@@ -143,7 +144,7 @@
                     success: function() {
                         $('#addBookModal').modal('hide');
                         showAlert('success', 'Book added successfully!');
-                        table.ajax.reload();
+                        table.ajax.reload(null, false);
                     },
                     error: function(xhr) {
                         console.error(xhr.responseText);
@@ -171,7 +172,7 @@
                     success: function() {
                         $('#editBookModal').modal('hide');
                         showAlert('success', 'Book updated successfully!');
-                        table.ajax.reload();
+                        table.ajax.reload(null, false);
                     },
                     error: function(xhr) {
                         console.error(xhr.responseText);
@@ -189,7 +190,7 @@
                     type: 'DELETE',
                     success: function() {
                         showAlert('success', 'Book deleted successfully!');
-                        table.ajax.reload();
+                        table.ajax.reload(null, false);
                     },
                     error: function(xhr) {
                         console.error(xhr.responseText);
