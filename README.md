@@ -19,8 +19,10 @@ Full-stack books management portal backed by Amazon API Gateway, AWS Lambda, Dyn
 <details>
 <summary>API Gateway Mapping Templates (Non-Proxy Reference)</summary>
 
-### Integration Request (`application/json`)
+### 1. Integration Request — Mapping Templates (`application/json`)
+Used to shape the incoming HTTP request into the JSON `event` expected by Lambda:
 
+- **`GET /books`**: *(No request mapping template required)*
 - **`POST /books`**
   ```json
   {
@@ -45,12 +47,12 @@ Full-stack books management portal backed by Amazon API Gateway, AWS Lambda, Dyn
   }
   ```
 
-### Integration Response (`200` — `application/json`)
+### 2. Integration Response — Mapping Templates (`200` — `application/json`)
+Used to unwrap Lambda's `body` string into clean JSON for the browser/DataTables (apply to **all methods**, especially `GET /books`):
 
-- **All Methods**
-  ```vtl
-  $input.path('$.body')
-  ```
+```vtl
+$input.path('$.body')
+```
 
 </details>
 
